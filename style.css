@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Configurações Gerais e Resets
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --verde-agro: #2c5e3b;
+    --verde-sustentavel: #85c226;
+    --verde-escuro: #1e3f28;
+    --cinza-fundo: #f4f7f5;
+    --texto-escuro: #333333;
+    --texto-claro: #cbd5e1;
+}
+
+body {
+    background-color: var(--cinza-fundo);
+    color: var(--texto-escuro);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   Cabeçalho e Menu de Navegação
+   ========================================================================== */
+header {
+    background-color: var(--verde-agro);
+    color: white;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+}
+
+header.rolamento {
+    background-color: var(--verde-escuro);
+    padding: 15px 0;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--verde-sustentavel);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover, 
+nav ul li a.ativo {
+    color: var(--verde-sustentavel);
+}
+
+/* ==========================================================================
+   Seção Hero (Destaque Principal)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 25px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--verde-sustentavel);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #6da31e;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Seções de Conteúdo e Grid
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: var(--verde-agro);
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--verde-sustentavel);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.pilar-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border-top: 5px solid var(--verde-agro);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.3s, opacity 0.6s ease-out;
+}
+
+/* Classe de animação disparada pelo JS */
+.pilar-card.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pilar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.pilar-card h3 {
+    color: var(--verde-agro);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+/* Seção Compromisso */
+.compromisso-section {
+    background-color: white;
+    padding: 60px 0;
+}
+
+.compromisso-content {
+    margin: 0 auto;
+    text-align: center;
+    max-width: 800px;
+}
+
+.compromisso-content p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.destaque-texto {
+    font-weight: bold;
+    color: var(--verde-agro);
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+footer {
+    background-color: var(--verde-escuro);
+    color: var(--texto-claro);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   Responsividade (Telas menores)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav ul li {
+        margin: 0 10px;
+    }
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    .hero-content p {
+        font-size: 16px;
+    }
+}
